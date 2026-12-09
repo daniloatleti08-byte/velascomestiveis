@@ -9,8 +9,6 @@
   <!-- =========================================================
        META PIXEL CODE (Facebook Ads)
        Pixel ID Oficial Ativo: 1428548336100912
-       Rastreamento limpo: PageView + ViewContent na página.
-       InitiateCheckout oficial dispara apenas dentro da Cakto.
        ========================================================= -->
   <script>
     !function(f,b,e,v,n,t,s)
@@ -40,7 +38,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <!-- YouTube Iframe API para controle de áudio e unmute inteligente -->
   <script src="https://www.youtube.com/iframe_api" async></script>
   <style>
     /* ===== RESET & BASE ===== */
@@ -52,7 +49,7 @@
       background: #FBF6ED;
       line-height: 1.65;
       overflow-x: hidden;
-      padding-bottom: 76px; /* Espaço para barra sticky no mobile */
+      padding-bottom: 72px;
     }
     @media (min-width: 768px) {
       body { padding-bottom: 0; }
@@ -67,7 +64,6 @@
       --dourado-dark:  #A88832;
       --vermelho:      #7A1B1B;
       --vermelho-deep: #5C0E0E;
-      /* Verde de Alta Conversão & Contraste WCAG AA (6.54:1 com texto branco) */
       --verde:         #1B6B3A;
       --verde-cta:     #15803D;
       --verde-cta-top: #1E9E4E;
@@ -90,17 +86,13 @@
 
     /* ===== UTILITY ===== */
     .container { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 20px; }
-    .section   { padding: 64px 0; }
+    .section   { padding: 56px 0; }
     .text-center { text-align: center; }
 
     /* ===== ANIMATIONS ===== */
     @keyframes pulse-cta-green {
       0%, 100% { box-shadow: 0 6px 24px rgba(21, 128, 61, .42), 0 0 0 0 rgba(30, 158, 78, .55); }
       50%      { box-shadow: 0 8px 30px rgba(21, 128, 61, .55), 0 0 0 12px rgba(30, 158, 78, 0); }
-    }
-    @keyframes shimmer {
-      0%   { background-position: -200% center; }
-      100% { background-position: 200% center; }
     }
     @keyframes float {
       0%, 100% { transform: translateY(0); }
@@ -110,18 +102,16 @@
       from { opacity: 0; transform: translateY(18px); }
       to   { opacity: 1; transform: translateY(0); }
     }
-    .fade-up {
-      animation: fade-up .55s ease-out both;
-    }
+    .fade-up { animation: fade-up .55s ease-out both; }
 
-    /* ===== HERO (OTIMIZADO PARA DOBRA INICIAL MOBILE) ===== */
+    /* ===== HERO ===== */
     .hero {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 28px 16px 40px;
+      padding: 26px 16px 36px;
       background:
         radial-gradient(ellipse at 30% 0%, rgba(201,168,76,.18) 0%, transparent 60%),
         radial-gradient(ellipse at 70% 100%, rgba(122,27,27,.10) 0%, transparent 55%),
@@ -139,12 +129,12 @@
       color: #7c6018;
       font-size: .74rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
       padding: 5px 14px; border-radius: 100px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .hero h1 {
-      font-size: clamp(1.48rem, 4.4vw, 2.45rem);
+      font-size: clamp(1.46rem, 4.4vw, 2.45rem);
       line-height: 1.22;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .hero h1 span {
       color: #9e7b1f;
@@ -153,19 +143,19 @@
       text-underline-offset: 4px;
     }
     .hero-sub {
-      font-size: clamp(.9rem, 2.3vw, 1.08rem);
+      font-size: clamp(.88rem, 2.3vw, 1.08rem);
       color: var(--texto-light);
       max-width: 620px;
-      margin: 0 auto 22px;
-      line-height: 1.55;
+      margin: 0 auto 20px;
+      line-height: 1.52;
     }
 
     /* ===== VIDEO (vertical 9:16 – YouTube) ===== */
     .vsl-wrapper {
       position: relative;
       width: 100%;
-      max-width: 310px;
-      margin: 0 auto 20px;
+      max-width: 300px;
+      margin: 0 auto 18px;
       border-radius: var(--radius);
       overflow: hidden;
       box-shadow: 0 12px 40px rgba(90,20,20,.18);
@@ -176,7 +166,7 @@
     }
     .vsl-ratio {
       position: relative;
-      padding-bottom: 177.78%; /* 9:16 vertical */
+      padding-bottom: 177.78%;
       background: #1a0a0a;
     }
     .vsl-ratio iframe {
@@ -185,7 +175,7 @@
       border: 0;
     }
 
-    /* ===== BOTÃO GRANDE PARA LIGAR O SOM (SMART UNMUTE OVERLAY) ===== */
+    /* ===== SMART UNMUTE OVERLAY ===== */
     .vsl-unmute-overlay {
       position: absolute;
       inset: 0;
@@ -262,19 +252,19 @@
       50%      { transform: scale(1.03); }
     }
 
-    /* ===== FAIXA DE PROVA RÁPIDA ACIMA DA DOBRA ===== */
+    /* ===== FAIXA DE PROVA RÁPIDA ===== */
     .hero-proof-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       max-width: 580px;
-      margin: 0 auto 20px;
+      margin: 0 auto 18px;
     }
     .proof-pill {
       background: var(--branco);
       border: 1px solid rgba(201,168,76,.35);
       border-radius: 12px;
-      padding: 10px 8px;
+      padding: 9px 8px;
       box-shadow: 0 3px 12px rgba(90,20,20,.06);
       display: flex;
       flex-direction: column;
@@ -283,14 +273,14 @@
       line-height: 1.25;
     }
     .proof-pill-top {
-      font-size: .72rem;
+      font-size: .7rem;
       font-weight: 700;
       color: var(--texto-light);
       text-transform: uppercase;
       letter-spacing: .02em;
     }
     .proof-pill-main {
-      font-size: .86rem;
+      font-size: .85rem;
       font-weight: 800;
       color: var(--vermelho);
       margin-top: 2px;
@@ -300,7 +290,7 @@
       .proof-pill-main { font-size: .95rem; }
     }
 
-    /* ===== CTA BUTTON (VERDE ESMERALDA DE ALTA CONVERSÃO) ===== */
+    /* ===== CTA BUTTON ===== */
     .btn-cta {
       display: inline-flex;
       flex-direction: column;
@@ -312,8 +302,8 @@
       color: var(--branco);
       font-family: 'Inter', sans-serif;
       font-weight: 800;
-      font-size: clamp(.96rem, 2.6vw, 1.12rem);
-      padding: 17px 26px;
+      font-size: clamp(.94rem, 2.6vw, 1.1rem);
+      padding: 15px 22px;
       border: none;
       border-bottom: 4px solid var(--verde-borda);
       border-radius: 14px;
@@ -334,18 +324,18 @@
     }
     .btn-cta-sub {
       display: block;
-      font-size: .74rem;
+      font-size: .72rem;
       font-weight: 600;
-      opacity: .92;
-      margin-top: 3px;
+      opacity: .94;
+      margin-top: 2px;
       letter-spacing: 0;
       text-transform: none;
     }
 
     .cta-note {
       display: block;
-      margin-top: 10px;
-      font-size: .8rem;
+      margin-top: 8px;
+      font-size: .78rem;
       font-weight: 500;
       color: var(--texto-light);
     }
@@ -353,37 +343,37 @@
     /* ===== TRUST BAR ===== */
     .trust-bar {
       background: var(--vermelho);
-      padding: 14px 16px;
+      padding: 13px 16px;
       text-align: center;
       color: rgba(255,255,255,.92);
-      font-size: .82rem;
+      font-size: .8rem;
       font-weight: 500;
       display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: center; align-items: center;
     }
     .trust-bar span { display: inline-flex; align-items: center; gap: 6px; }
-    .trust-bar svg { width: 16px; height: 16px; fill: var(--dourado-light); flex-shrink: 0; }
+    .trust-bar svg { width: 15px; height: 15px; fill: var(--dourado-light); flex-shrink: 0; }
 
     /* ===== SECTION TITLES ===== */
     .section-label {
       display: inline-block;
-      font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
       color: #8c6b19;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .section-title {
-      font-size: clamp(1.48rem, 4vw, 2.15rem);
-      line-height: 1.25;
-      margin-bottom: 14px;
+      font-size: clamp(1.42rem, 4vw, 2.1rem);
+      line-height: 1.24;
+      margin-bottom: 12px;
     }
     .section-desc {
       color: var(--texto-light);
       max-width: 620px;
-      margin: 0 auto 36px;
-      font-size: clamp(.92rem, 2.2vw, 1.03rem);
+      margin: 0 auto 32px;
+      font-size: clamp(.9rem, 2.2vw, 1.02rem);
     }
 
     /* ===== CARDS GRID ===== */
-    .cards { display: grid; gap: 24px; }
+    .cards { display: grid; gap: 22px; }
     @media (min-width: 640px) { .cards--2 { grid-template-columns: 1fr 1fr; } }
 
     .card {
@@ -404,7 +394,7 @@
     .card-media {
       position: relative;
       width: 100%;
-      height: 240px;
+      height: 230px;
       overflow: hidden;
       background: #2a1010;
     }
@@ -434,21 +424,21 @@
       border-color: rgba(255,255,255,.35);
     }
     .card-body {
-      padding: 24px 22px 28px;
+      padding: 22px 20px 26px;
       display: flex;
       flex-direction: column;
       flex-grow: 1;
     }
     .card h3 {
-      font-size: 1.26rem;
-      margin-bottom: 12px;
+      font-size: 1.24rem;
+      margin-bottom: 10px;
       line-height: 1.3;
       color: var(--vermelho);
     }
     .card p {
       color: var(--texto-light);
-      font-size: .94rem;
-      line-height: 1.68;
+      font-size: .93rem;
+      line-height: 1.65;
     }
 
     /* ===== BENEFITS LIST ===== */
@@ -461,7 +451,7 @@
     .benefits-section .section-title { color: var(--branco); }
     .benefits-section .section-desc  { color: rgba(255,255,255,.82); }
 
-    .benefit-grid { display: grid; gap: 18px; }
+    .benefit-grid { display: grid; gap: 16px; }
     @media (min-width: 640px) { .benefit-grid { grid-template-columns: 1fr 1fr; } }
 
     .benefit-item {
@@ -469,91 +459,166 @@
       background: rgba(255,255,255,.08);
       border: 1px solid rgba(255,255,255,.14);
       border-radius: var(--radius-sm);
-      padding: 20px 18px;
+      padding: 18px 16px;
       text-align: left;
     }
     .benefit-check {
       flex-shrink: 0;
-      width: 30px; height: 30px;
+      width: 28px; height: 28px;
       border-radius: 50%;
       background: var(--verde-cta);
       display: flex; align-items: center; justify-content: center;
     }
-    .benefit-check svg { width: 16px; height: 16px; fill: #fff; }
+    .benefit-check svg { width: 15px; height: 15px; fill: #fff; }
     .benefit-item h3 {
       font-family: 'Inter', sans-serif;
-      font-weight: 700; font-size: .96rem;
+      font-weight: 700; font-size: .95rem;
       color: var(--dourado-light);
       margin-bottom: 4px;
     }
-    .benefit-item p { color: rgba(255,255,255,.84); font-size: .88rem; line-height: 1.55; }
+    .benefit-item p { color: rgba(255,255,255,.84); font-size: .87rem; line-height: 1.52; }
 
-    /* ===== PRICE SECTION ===== */
+    /* ===== PLANO COMPLETO SECTION (REDIMENSIONADA PARA CABER 100% NA TELA MOBILE) ===== */
     .price-section {
       background:
-        radial-gradient(ellipse at 50% 0%, rgba(201,168,76,.14) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 0%, rgba(201,168,76,.16) 0%, transparent 55%),
         var(--creme-light);
+      padding: 32px 0 38px;
+      scroll-margin-top: 8px;
+    }
+    @media (min-width: 768px) {
+      .price-section {
+        padding: 56px 0 64px;
+        scroll-margin-top: 24px;
+      }
+    }
+    .price-section .section-title {
+      font-size: clamp(1.32rem, 3.8vw, 1.95rem);
+      margin-bottom: 14px;
     }
     .price-card {
-      max-width: 520px;
+      max-width: 470px;
       margin: 0 auto;
       background: var(--branco);
       border-radius: var(--radius);
-      padding: 40px 26px;
-      box-shadow: 0 10px 48px rgba(90,20,20,.12);
-      border: 2px solid rgba(201,168,76,.35);
+      padding: 20px 18px 18px;
+      box-shadow: 0 10px 42px rgba(90,20,20,.13);
+      border: 2px solid var(--dourado);
       text-align: center;
+      position: relative;
+    }
+    @media (min-width: 768px) {
+      .price-card { padding: 30px 28px 26px; }
+    }
+    .plan-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, var(--vermelho) 0%, var(--vermelho-deep) 100%);
+      color: var(--dourado-light);
+      font-weight: 800;
+      font-size: .7rem;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 10px;
+    }
+    .plan-checklist {
+      list-style: none;
+      text-align: left;
+      background: #FFFBF4;
+      border: 1px solid rgba(201,168,76,.3);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin: 0 auto 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .plan-checklist li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--texto);
+      line-height: 1.3;
+    }
+    .plan-checklist li svg {
+      width: 15px;
+      height: 15px;
+      fill: var(--verde-cta);
+      flex-shrink: 0;
+    }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 2px;
     }
     .price-old {
-      font-size: 1.05rem; color: var(--texto-light);
+      font-size: .92rem;
+      color: var(--texto-light);
       text-decoration: line-through;
-      margin-bottom: 4px;
     }
     .price-new {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(3rem, 8vw, 4.2rem);
+      font-size: clamp(2.45rem, 7.5vw, 3.4rem);
       font-weight: 800;
       color: var(--vermelho);
-      line-height: 1.1;
-      margin-bottom: 6px;
+      line-height: 1.05;
     }
     .price-tag {
       display: inline-block;
-      background: rgba(27,107,58,.12);
+      background: rgba(27,107,58,.11);
       color: var(--verde);
-      font-weight: 700; font-size: .78rem; letter-spacing: .05em; text-transform: uppercase;
-      padding: 5px 14px; border-radius: 100px;
-      margin-bottom: 22px;
+      font-weight: 700;
+      font-size: .72rem;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 12px;
+    }
+    .price-card .btn-cta {
+      padding: 14px 18px;
+      font-size: clamp(.92rem, 2.5vw, 1.06rem);
+    }
+    .price-card .cta-note {
+      margin-top: 8px;
+      font-size: .74rem;
     }
 
     /* ===== GUARANTEE ===== */
     .guarantee {
-      display: flex; gap: 20px; align-items: center;
+      display: flex; gap: 18px; align-items: center;
       background: var(--branco);
       border-radius: var(--radius);
-      padding: 24px 22px;
+      padding: 22px 20px;
       box-shadow: var(--sombra);
       border-left: 5px solid var(--verde);
       max-width: 680px;
-      margin: 0 auto 44px;
+      margin: 0 auto 40px;
       text-align: left;
     }
     .guarantee-badge {
       flex-shrink: 0;
-      width: 68px; height: 68px;
+      width: 64px; height: 64px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--verde) 0%, var(--verde-light) 100%);
       display: flex; align-items: center; justify-content: center;
       animation: float 3s ease-in-out infinite;
     }
-    .guarantee-badge svg { width: 32px; height: 32px; fill: #fff; }
+    .guarantee-badge svg { width: 30px; height: 30px; fill: #fff; }
     .guarantee h3 {
       font-family: 'Inter', sans-serif;
-      font-weight: 700; font-size: 1.05rem;
+      font-weight: 700; font-size: 1.02rem;
       color: var(--verde);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
-    .guarantee p { font-size: .9rem; color: var(--texto-light); }
+    .guarantee p { font-size: .88rem; color: var(--texto-light); }
 
     /* ===== FAQ ===== */
     .faq-list { max-width: 680px; margin: 0 auto; }
@@ -562,9 +627,9 @@
     .faq-q {
       width: 100%;
       background: none; border: none;
-      padding: 18px 0;
+      padding: 16px 0;
       font-family: 'Inter', sans-serif;
-      font-size: 1rem; font-weight: 700;
+      font-size: .98rem; font-weight: 700;
       color: var(--vermelho);
       cursor: pointer;
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
@@ -572,7 +637,7 @@
     }
     .faq-q::after {
       content: '+';
-      font-size: 1.4rem; font-weight: 400;
+      font-size: 1.35rem; font-weight: 400;
       color: #8c6b19;
       transition: transform .3s;
       flex-shrink: 0;
@@ -583,11 +648,11 @@
       overflow: hidden;
       transition: max-height .35s ease, padding .3s;
       color: var(--texto-light);
-      font-size: .93rem;
+      font-size: .91rem;
     }
     .faq-item.open .faq-a {
       max-height: 300px;
-      padding-bottom: 18px;
+      padding-bottom: 16px;
     }
 
     /* ===== FOOTER ===== */
@@ -595,7 +660,7 @@
       background: var(--vermelho-deep);
       color: rgba(255,255,255,.75);
       text-align: center;
-      padding: 28px 20px;
+      padding: 26px 20px;
       font-size: .78rem;
     }
     footer a { color: rgba(255,255,255,.88); text-decoration: underline; }
@@ -605,13 +670,13 @@
       background: linear-gradient(180deg, var(--creme) 0%, #F5ECD8 100%);
       position: relative;
     }
-    .pillars-grid { display: grid; gap: 22px; }
+    .pillars-grid { display: grid; gap: 20px; }
     @media (min-width: 768px) { .pillars-grid { grid-template-columns: 1fr 1fr 1fr; } }
 
     .pillar {
       background: var(--branco);
       border-radius: var(--radius);
-      padding: 32px 22px 28px;
+      padding: 28px 20px 24px;
       box-shadow: var(--sombra);
       border-top: 4px solid var(--dourado);
       text-align: center;
@@ -622,14 +687,14 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 66px; height: 66px;
+      width: 60px; height: 60px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--dourado) 0%, var(--dourado-dark) 100%);
       color: var(--branco);
       font-family: 'Playfair Display', serif;
-      font-size: 1.7rem;
+      font-size: 1.6rem;
       font-weight: 800;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .pillar-number--icon {
       background: linear-gradient(135deg, var(--verde) 0%, var(--verde-light) 100%);
@@ -637,19 +702,19 @@
     .pillar-number--red {
       background: linear-gradient(135deg, var(--vermelho) 0%, var(--vermelho-deep) 100%);
     }
-    .pillar h3 { font-size: 1.15rem; margin-bottom: 12px; line-height: 1.3; }
-    .pillar p { color: var(--texto-light); font-size: .91rem; line-height: 1.62; }
+    .pillar h3 { font-size: 1.12rem; margin-bottom: 10px; line-height: 1.3; }
+    .pillar p { color: var(--texto-light); font-size: .89rem; line-height: 1.6; }
     .pillar-highlight {
       display: inline-block;
       background: rgba(201,168,76,.15);
       color: #7c6018;
       font-weight: 700;
-      font-size: .74rem;
+      font-size: .72rem;
       letter-spacing: .05em;
       text-transform: uppercase;
       padding: 4px 12px;
       border-radius: 100px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
     .pillar-highlight--green { background: rgba(27,107,58,.12); color: var(--verde); }
     .pillar-highlight--red   { background: rgba(122,27,27,.10); color: var(--vermelho); }
@@ -658,7 +723,7 @@
       .guarantee { flex-direction: column; text-align: center; }
     }
 
-    /* ===== STICKY MOBILE CTA BAR (APARECE AO ROLAR) ===== */
+    /* ===== STICKY MOBILE CTA BAR ===== */
     .mobile-sticky-bar {
       position: fixed;
       bottom: 0;
@@ -666,7 +731,7 @@
       right: 0;
       background: #FFF9F0;
       border-top: 2px solid rgba(201,168,76,.45);
-      padding: 10px 14px;
+      padding: 9px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -689,14 +754,14 @@
       text-align: left;
     }
     .sticky-price-label {
-      font-size: .68rem;
+      font-size: .66rem;
       font-weight: 700;
       color: var(--texto-light);
       text-transform: uppercase;
     }
     .sticky-price-val {
       font-family: 'Playfair Display', serif;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 800;
       color: var(--vermelho);
     }
@@ -704,8 +769,8 @@
       background: linear-gradient(180deg, var(--verde-cta-top) 0%, var(--verde-cta) 100%);
       color: #FFFFFF;
       font-weight: 800;
-      font-size: .82rem;
-      padding: 12px 18px;
+      font-size: .8rem;
+      padding: 11px 16px;
       border-radius: 10px;
       text-decoration: none;
       border-bottom: 3px solid var(--verde-borda);
@@ -716,31 +781,34 @@
     /* ===== WHATSAPP FLOATING BUTTON ===== */
     .whatsapp-float {
       position: fixed;
-      bottom: 78px; /* Fica acima da barra sticky no mobile */
-      right: 16px;
+      bottom: 74px;
+      right: 14px;
       background-color: #25D366;
       color: white;
-      width: 54px;
-      height: 54px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
       z-index: 9999;
-      transition: transform 0.3s ease;
+      transition: transform 0.3s ease, bottom 0.3s ease;
+    }
+    .whatsapp-float.bar-hidden {
+      bottom: 16px;
     }
     @media (min-width: 768px) {
       .whatsapp-float { bottom: 24px; right: 24px; width: 60px; height: 60px; }
     }
-    .whatsapp-float svg { width: 32px; height: 32px; fill: currentColor; }
+    .whatsapp-float svg { width: 28px; height: 28px; fill: currentColor; }
     .whatsapp-float:hover { transform: scale(1.08); color: white; }
   </style>
 </head>
 <body>
 
 <!-- =========================================================
-     HERO SECTION (OTIMIZADA PARA CONVERSÃO RÁPIDA)
+     HERO SECTION
      ========================================================= -->
 <section class="hero" id="hero-top">
   <div class="hero-inner fade-up">
@@ -787,7 +855,7 @@
       </div>
     </div>
 
-    <!-- FAIXA DE PROVA RÁPIDA (PARA QUEM LÊ ANTES DE OUVIR O VÍDEO) -->
+    <!-- FAIXA DE PROVA RÁPIDA -->
     <div class="hero-proof-strip">
       <div class="proof-pill">
         <span class="proof-pill-top">Custo · Venda</span>
@@ -803,11 +871,11 @@
       </div>
     </div>
 
-    <!-- CTA ABAIXO DO VÍDEO – VERDE ALTA CONVERSÃO -->
+    <!-- BOTÃO ÂNCORA PRINCIPAL -> ROLA DIRETO PARA #plano-completo -->
     <div id="cta-hero-wrapper">
-      <a href="https://pay.cakto.com.br/tmruurb_1275646" target="_blank" class="btn-cta" id="cta-hero">
-        QUERO O GUIA COMPLETO POR R$&nbsp;37
-        <span class="btn-cta-sub">Pagamento único · Acesso imediato no WhatsApp e E-mail</span>
+      <a href="#plano-completo" class="btn-cta js-anchor-plano" id="cta-hero">
+        QUERO O PLANO COMPLETO POR R$&nbsp;37
+        <span class="btn-cta-sub">Ver o que está incluso · Acesso imediato no WhatsApp</span>
       </a>
       <small class="cta-note">🔒 Compra 100% segura · Garantia incondicional de 7 dias</small>
     </div>
@@ -844,7 +912,6 @@
     <p class="section-desc">Não importa se o seu objetivo é surpreender a família ou faturar alto no fim de ano — este guia foi feito para você.</p>
 
     <div class="cards cards--2">
-      <!-- CARD 1: Impressionar na Ceia -->
       <div class="card">
         <div class="card-media">
           <img
@@ -863,7 +930,6 @@
         </div>
       </div>
 
-      <!-- CARD 2: Renda Extra Lucrativa -->
       <div class="card">
         <div class="card-media">
           <img
@@ -897,7 +963,6 @@
     </p>
 
     <div class="pillars-grid">
-      <!-- PILAR 1 – 30 Receitas -->
       <div class="pillar">
         <div class="pillar-number">30</div>
         <h3>Receitas Exclusivas de Velas Comestíveis</h3>
@@ -907,7 +972,6 @@
         <span class="pillar-highlight">Doces + Salgadas</span>
       </div>
 
-      <!-- PILAR 2 – Lista de Insumos -->
       <div class="pillar">
         <div class="pillar-number pillar-number--icon">
           <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM7 17h5v-1H7v1zm0-2h10v-1H7v1zm0-2h10v-1H7v1z"/></svg>
@@ -919,7 +983,6 @@
         <span class="pillar-highlight pillar-highlight--green">Zero Desperdício</span>
       </div>
 
-      <!-- PILAR 3 – Baixo Custo -->
       <div class="pillar">
         <div class="pillar-number pillar-number--red">
           <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1H6.5c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.88-4.4z"/></svg>
@@ -987,24 +1050,43 @@
 </section>
 
 <!-- =========================================================
-     SEÇÃO DE PREÇO E CTA
+     SEÇÃO DE PREÇO – PLANO COMPLETO (COMPACTO PARA MOBILE)
      ========================================================= -->
-<section class="section price-section" id="oferta">
+<section class="section price-section" id="plano-completo">
   <div class="container text-center">
-    <span class="section-label">Oferta especial</span>
-    <h2 class="section-title">Comece agora por um valor simbólico</h2>
+    <span class="section-label">Oferta especial de Natal</span>
+    <h2 class="section-title">Garanta o Plano Completo</h2>
 
-    <div class="price-card">
-      <p class="price-old">De R$ 97,00</p>
-      <p class="price-new">R$ 37<small style="font-size:.45em; vertical-align:super;">,00</small></p>
+    <div class="price-card" id="card-plano-completo">
+      <div class="plan-badge">★ Plano Completo · 30 Receitas</div>
+
+      <ul class="plan-checklist">
+        <li>
+          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+          30 Receitas Testadas (Doces + Salgadas)
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+          Lista de Marcas, Proporções e Pavio Culinário
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+          Método Copo Descartável + Truque do Hashi
+        </li>
+      </ul>
+
+      <div class="price-row">
+        <span class="price-old">De R$ 97,00</span>
+        <span class="price-new">R$ 37<small style="font-size:.46em; vertical-align:super;">,00</small></span>
+      </div>
       <span class="price-tag">✓ Pagamento Único · Acesso Vitalício</span>
 
       <div>
         <a href="https://pay.cakto.com.br/tmruurb_1275646" target="_blank" class="btn-cta" id="cta-price">
-          SIM! QUERO APRENDER AGORA POR R$&nbsp;37
-          <span class="btn-cta-sub">Receba as 30 receitas imediatamente no WhatsApp e E-mail</span>
+          SIM! QUERO O PLANO COMPLETO AGORA
+          <span class="btn-cta-sub">Entrega imediata no WhatsApp e E-mail</span>
         </a>
-        <small class="cta-note" style="margin-top: 14px;">🔒 Ambiente 100% seguro · Pix ou Cartão · Aprovação instantânea</small>
+        <small class="cta-note">🔒 Ambiente 100% seguro · Pix ou Cartão · Garantia de 7 dias</small>
       </div>
     </div>
   </div>
@@ -1025,7 +1107,7 @@
       </div>
     </div>
 
-    <div class="text-center" style="margin-bottom: 28px;">
+    <div class="text-center" style="margin-bottom: 24px;">
       <span class="section-label">Tire suas dúvidas</span>
       <h2 class="section-title">Perguntas Frequentes</h2>
     </div>
@@ -1057,9 +1139,9 @@
       </div>
     </div>
 
-    <div class="text-center" style="margin-top: 40px;">
-      <a href="https://pay.cakto.com.br/tmruurb_1275646" target="_blank" class="btn-cta" id="cta-footer">
-        QUERO ACESSAR O GUIA AGORA POR R$&nbsp;37
+    <div class="text-center" style="margin-top: 36px;">
+      <a href="#plano-completo" class="btn-cta js-anchor-plano" id="cta-footer">
+        QUERO O PLANO COMPLETO POR R$&nbsp;37
         <span class="btn-cta-sub">Acesso imediato · 7 dias de garantia</span>
       </a>
     </div>
@@ -1077,15 +1159,15 @@
 </footer>
 
 <!-- =========================================================
-     STICKY MOBILE CTA BAR (VISÍVEL AO ROLAR A PÁGINA)
+     STICKY MOBILE CTA BAR -> ROLA PARA #plano-completo E SE ESCONDE LÁ
      ========================================================= -->
 <div class="mobile-sticky-bar" id="mobile-sticky-bar">
   <div class="sticky-price-info">
-    <span class="sticky-price-label">Guia 30 Receitas</span>
+    <span class="sticky-price-label">Plano Completo · 30 Receitas</span>
     <span class="sticky-price-val">R$ 37,00</span>
   </div>
-  <a href="https://pay.cakto.com.br/tmruurb_1275646" target="_blank" class="sticky-btn" id="cta-sticky">
-    ACESSAR AGORA →
+  <a href="#plano-completo" class="sticky-btn js-anchor-plano" id="cta-sticky">
+    VER PLANO COMPLETO ↓
   </a>
 </div>
 
@@ -1093,7 +1175,8 @@
      WHATSAPP FLOATING BUTTON
      ========================================================= -->
 <a href="https://wa.me/5511914152947?text=Ol%C3%A1!%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20Guia%20de%20Velas%20Comest%C3%ADveis." 
-   class="whatsapp-float" 
+   class="whatsapp-float bar-hidden" 
+   id="whatsapp-float"
    target="_blank" 
    rel="noopener noreferrer" 
    aria-label="Fale conosco no WhatsApp">
@@ -1150,12 +1233,28 @@
     }
   }
 
-  // Tracking de clique no botão (sem duplicar o InitiateCheckout oficial da Cakto)
+  // Rolagem suave garantida para #plano-completo + evento no Pixel
+  document.querySelectorAll('.js-anchor-plano').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.getElementById('plano-completo');
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (typeof fbq === 'function') {
+          fbq('trackCustom', 'ScrollPlanoCompleto', {
+            button_id: this.id || 'anchor-plano'
+          });
+        }
+      }
+    });
+  });
+
+  // Tracking de clique no botão de checkout Cakto
   document.querySelectorAll('a[href*="cakto.com.br"]').forEach(btn => {
     btn.addEventListener('click', () => {
       if (typeof fbq === 'function') {
         fbq('trackCustom', 'CliqueCheckout', {
-          content_name: 'Guia Prático de Velas Comestíveis Gourmet',
+          content_name: 'Guia Prático de Velas Comestíveis Gourmet - Plano Completo',
           button_id: btn.id || 'cta-geral',
           value: 37.00,
           currency: 'BRL'
@@ -1175,16 +1274,25 @@
     });
   });
 
-  // Barra Sticky no Mobile após passar do botão principal do Hero
+  // Barra Sticky no Mobile: aparece após o Hero e some quando #plano-completo está visível
   const stickyBar = document.getElementById('mobile-sticky-bar');
+  const waFloat = document.getElementById('whatsapp-float');
   const heroCta = document.getElementById('cta-hero-wrapper');
-  if (stickyBar && heroCta) {
+  const planoSection = document.getElementById('plano-completo');
+
+  if (stickyBar && heroCta && planoSection) {
     window.addEventListener('scroll', () => {
-      const rect = heroCta.getBoundingClientRect();
-      if (rect.bottom < 0) {
+      const heroRect = heroCta.getBoundingClientRect();
+      const planoRect = planoSection.getBoundingClientRect();
+      const passedHero = heroRect.bottom < 0;
+      const planoInView = planoRect.top < window.innerHeight * 0.85 && planoRect.bottom > 80;
+
+      if (passedHero && !planoInView) {
         stickyBar.classList.add('visible');
+        if (waFloat) waFloat.classList.remove('bar-hidden');
       } else {
         stickyBar.classList.remove('visible');
+        if (waFloat) waFloat.classList.add('bar-hidden');
       }
     }, { passive: true });
   }
